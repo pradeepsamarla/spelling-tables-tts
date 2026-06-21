@@ -1,0 +1,13 @@
+services:
+  tts:
+    build: .
+    image: spelling-tables-tts
+    # Generated MP3s land in ./output on your machine.
+    volumes:
+      - ./output:/data
+      # Edit ./words.txt on your machine and it's used inside the container.
+      - ./words.txt:/app/words.txt
+    # Override at runtime, e.g.:
+    #   docker compose run --rm tts spellings --words "apple, table" -o /data/spellings.mp3
+    #   docker compose run --rm tts tables --tables "2,5,12" --up-to 12 --separate -o /data/tables
+    command: ["--help"]
