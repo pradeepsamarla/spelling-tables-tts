@@ -1,0 +1,15 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Downloaded Piper voice models (large; download with the command in the README)
+voices/*.onnx
+voices/*.onnx.json
+
+# Generated audio
+*.mp3
+*.wav
+samples/
+out/
